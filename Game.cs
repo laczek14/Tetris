@@ -190,16 +190,16 @@ namespace tetris
                 Position = position;
                 IsVisible = isVisible;
                 IsActive = isActive;
-                mostLeft = MostLeft;
-                mostRight = MostRight;
+               MostLeft = mostLeft;
+               MostRight = mostRight;
             }
 
             public Color Color { get; }
             public Vector2 Position { get; set; }
             public bool IsVisible { get; set; }
             public bool IsActive { get; set; }
-            public bool MostLeft { get; }
-            public bool MostRight { get; }
+            public bool MostLeft { get; set; }
+            public bool MostRight { get; set; }
         }
 
         // game logic
@@ -320,7 +320,7 @@ namespace tetris
                             }
                         }
 
-                        if (Raylib.IsKeyPressed(KeyboardKey.A) && TetroMost("RIGHT").Position.X > 0 - _pixel)
+                        if (Raylib.IsKeyPressed(KeyboardKey.A) && TetroMost("LEFT").Position.X > 0 - _pixel)
                         {
                             float X = tetro.Position.X;
                             X -= _pixel;
@@ -343,12 +343,12 @@ namespace tetris
         //TODO: make it work
         TetroManager TetroMost(string what)
         {
-            what.ToUpper();
+            what = what.ToUpper();
             TetroManager returnval;
             for (int i = 0;i<_tetroHold.Count; i++)
             {
                 var tetro = _tetroHold[i];
-                if (!tetro.IsActive) break;
+                if (!tetro.IsActive) continue;
 
                 if (what == "RIGHT" && tetro.MostRight)
                     return new TetroManager(tetro.Color, tetro.Position, tetro.IsVisible, tetro.IsActive, tetro.MostLeft, tetro.MostRight);
