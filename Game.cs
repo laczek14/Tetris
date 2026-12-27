@@ -1,5 +1,4 @@
 ﻿
-using System.ComponentModel;
 using Raylib_cs;
 using System.Numerics;
 
@@ -11,7 +10,7 @@ namespace tetris
         private const int Height = 480;
         private float _pixel = 40f;
         private List<TetroManager> _tetroHold = new List<TetroManager>();
-        private int _times;
+        private int _times = 0;
         private float _speed = 50f;
         private int _boost;
         private bool _land;
@@ -29,14 +28,14 @@ namespace tetris
                 switch (_debugMostLeft)
                 {
                     case true:
-                        DebugMostLeft();
+                        //DebugMostLeft();
                         break;
                 }
 
                 switch (_debugMostRight)
                 {
                     case true:
-                        DebugMostRight();
+                        //DebugMostRight();
                         break;
                 }
             }
@@ -52,12 +51,12 @@ namespace tetris
             Grid();
             foreach (TetroManager tetroholds in _tetroHold)
             {
-                Pixel(tetroholds);
+                    Pixel(tetroholds);
             }
 
             Raylib.EndDrawing();
         }
-
+        //renders every pseudo-pixel
         void Pixel(TetroManager TetroManager)
         {
             Color Color = TetroManager.Color;
@@ -67,17 +66,17 @@ namespace tetris
             Raylib.DrawRectangleV(Position, V, Color);
         }
 
-        void DebugMostLeft()
-        {
-            string str = "LEFT";
-            Raylib.DrawText(TetroMost(str).Position.X.ToString(), 100, 0, 60, Color.Black);
-        }
+        //void DebugMostLeft()
+        //{
+            //string str = "LEFT";
+            //Raylib.DrawText(TetroMost(str)[0].Position.X.ToString(), 100, 0, 60, Color.Black);
+        //}
 
-        void DebugMostRight()
-        {
-            string str = "RIGHT";
-            Raylib.DrawText(TetroMost(str).Position.ToString(), 100, 0, 60, Color.Black);
-        }
+        //void DebugMostRight()
+        //{
+          //  string str = "RIGHT";
+            //Raylib.DrawText(TetroMost(str)[0].Position.ToString(), 100, 0, 60, Color.Black);
+        //}
 
         void Grid()
         {
@@ -94,8 +93,8 @@ namespace tetris
             }
         }
 
-// Drawing script for each tetromino
-// TODO: make rotation inside tetromioes or through another way and left/right oriented variants
+        // Drawing script for each tetromino
+        // TODO: make rotation inside tetromioes or through another way and left/right oriented variants
         void Tetrominoes(string tetromino)
         {
             tetromino = tetromino.ToUpper();
@@ -150,12 +149,12 @@ namespace tetris
                 Vector2 pos2 = new Vector2(pos.X, pos.Y + _pixel);
                 Vector2 pos3 = new Vector2(pos.X, pos2.Y + _pixel);
                 Vector2 pos4 = new Vector2(pos.X, pos3.Y + _pixel);
-                _tetroHold.Add(new TetroManager(color, pos, isVisible1, isActive, mostLeft, mostRight));
+                _tetroHold.Add(new TetroManager(color, pos, isVisible1, isActive, mostLeft = true, mostRight));
                 _tetroHold.Add(new TetroManager(color, pos2, isVisible2, isActive, mostLeft, mostRight));
                 _tetroHold.Add(new TetroManager(color, pos3, isVisible3, isActive, mostLeft, mostRight));
                 _tetroHold.Add(new TetroManager(color, pos4, isVisible4, isActive, mostLeft, mostRight));
             }
-
+            
             void X()
             {
                 Color color = Color.DarkGreen;
@@ -164,16 +163,22 @@ namespace tetris
                 bool isVisible3 = true;
                 bool isVisible4 = true;
                 bool isActive = true;
-                bool mostLeft = false;
+                bool mostLeft = true;
                 bool mostRight = false;
                 Vector2 pos = new Vector2(0, 0);
                 Vector2 pos2 = new Vector2(pos.X + _pixel, pos.Y);
                 Vector2 pos3 = new Vector2(pos.X, pos2.Y + _pixel);
                 Vector2 pos4 = new Vector2(pos.X + _pixel, pos3.Y);
-                _tetroHold.Add(new TetroManager(color, pos, isVisible1, isActive, mostLeft, mostRight = true));
-                _tetroHold.Add(new TetroManager(color, pos2, isVisible2, isActive, mostLeft = true, mostRight));
-                _tetroHold.Add(new TetroManager(color, pos3, isVisible3, isActive, mostLeft, mostRight = true));
-                _tetroHold.Add(new TetroManager(color, pos4, isVisible4, isActive, mostLeft = true, mostRight));
+                _tetroHold.Add(new TetroManager(color, pos, isVisible1, isActive, mostLeft, mostRight));
+                mostLeft = false;
+                mostRight = true;
+                _tetroHold.Add(new TetroManager(color, pos2, isVisible2, isActive, mostLeft, mostRight));
+                mostLeft = true;
+                mostRight = false;
+                _tetroHold.Add(new TetroManager(color, pos3, isVisible3, isActive, mostLeft, mostRight));
+                mostLeft = false;
+                mostRight = true;
+                _tetroHold.Add(new TetroManager(color, pos4, isVisible4, isActive, mostLeft, mostRight = true));
             }
 
 
@@ -183,29 +188,28 @@ namespace tetris
         //TLDR: stores tetrominoes states for simplicity
         public class TetroManager
         {
-            public TetroManager(Color color, Vector2 position, bool isVisible, bool isActive, bool mostLeft,
-                bool mostRight)
+            public TetroManager(Color color, Vector2 position, bool isVisible, bool isActive, bool mostLeft, bool mostRight)
             {
                 Color = color;
                 Position = position;
                 IsVisible = isVisible;
                 IsActive = isActive;
-               MostLeft = mostLeft;
-               MostRight = mostRight;
+                MostLeft = mostLeft;
+                MostRight = mostRight;
             }
 
             public Color Color { get; }
             public Vector2 Position { get; set; }
             public bool IsVisible { get; set; }
             public bool IsActive { get; set; }
-            public bool MostLeft { get; set; }
-            public bool MostRight { get; set; }
+            public bool MostLeft { get; }
+            public bool MostRight { get; }
         }
 
         // game logic
         void Update()
         {
-            if (Raylib.IsKeyPressed(KeyboardKey.RightBracket))
+            if (Raylib.IsKeyPressed(KeyboardKey.LeftBracket))
             {
                 switch (_debugMostLeft)
                 {
@@ -219,7 +223,7 @@ namespace tetris
                 }
             }
 
-            if (Raylib.IsKeyPressed(KeyboardKey.LeftBracket))
+            if (Raylib.IsKeyPressed(KeyboardKey.RightBracket))
             {
                 switch (_debugMostRight)
                 {
@@ -236,6 +240,7 @@ namespace tetris
             {
                 System.Timers.Timer timer;
                 var tetro = _tetroHold[i];
+                var TetroMostLeft = TetroMost("LEFT");
                 switch (tetro.IsActive)
                 {
                     case true:
@@ -305,7 +310,6 @@ namespace tetris
                              TetroManager tetroManagerNull = new TetroManager(Color.Red,Vector2.Zero,false,false,false,false);
                             return tetroManagerNull;
                         }*/
-
                         //Movement
                         void Move(Object source, System.Timers.ElapsedEventArgs e)
                         {
@@ -319,13 +323,23 @@ namespace tetris
                                     break;
                             }
                         }
+                        
+                    
+                            if (Raylib.IsKeyPressed(KeyboardKey.A) && TetroMost("LEFT") == false)
+                            {
+                                float X = tetro.Position.X;
+                                X -= _pixel;
+                                tetro.Position = new Vector2(X, tetro.Position.Y);
+                                _times++;
+                            }
 
-                        if (Raylib.IsKeyPressed(KeyboardKey.A) && TetroMost("LEFT").Position.X > 0 - _pixel)
-                        {
-                            float X = tetro.Position.X;
-                            X -= _pixel;
-                            tetro.Position = new Vector2(X, tetro.Position.Y);
-                        }
+
+                            else if (_times == _tetroHold.Count)
+                            {
+                                _times = 0;
+                                break;
+                            }
+                        
 
                         if (Raylib.IsKeyPressed(KeyboardKey.D))
                         {
@@ -341,23 +355,32 @@ namespace tetris
 
         //base for collision in my tetris clone
         //TODO: make it work
-        TetroManager TetroMost(string what)
+        bool TetroMost(string what)
         {
             what = what.ToUpper();
-            TetroManager returnval;
-            for (int i = 0;i<_tetroHold.Count; i++)
+            Rectangle rect = new Rectangle(new Vector2(-1,0), new Vector2(_pixel, _pixel*12));
+            for (int i = 0; i < _tetroHold.Count; i++)
             {
                 var tetro = _tetroHold[i];
                 if (!tetro.IsActive) continue;
+                switch (what)
+                { 
+                    case "LEFT":
+                        if (tetro.MostLeft)
+                        {
+                            Rectangle tetroRect = new Rectangle(tetro.Position, new Vector2(_pixel, _pixel));
+                            return Raylib.CheckCollisionRecs(rect, tetroRect);   
+                        }
+                        break;
+                }
 
-                if (what == "RIGHT" && tetro.MostRight)
-                    return new TetroManager(tetro.Color, tetro.Position, tetro.IsVisible, tetro.IsActive, tetro.MostLeft, tetro.MostRight);
-
-                if (what == "LEFT" && tetro.MostLeft)
-                    return new TetroManager(tetro.Color, tetro.Position, tetro.IsVisible, tetro.IsActive, tetro.MostLeft, tetro.MostRight);
+                if (i == _tetroHold.Count)
+                {
+                    break;
+                }
             }
             // nothing matched
-            return new TetroManager(Color.Red, Vector2.Zero, false, false, false, false);
+            return true;
         }
     }
 }

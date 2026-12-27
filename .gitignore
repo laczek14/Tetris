@@ -1,4 +1,5 @@
-bin/ 
+bin/
 obj/
 .idea/
 .vs/
+tetris.sln.DotSettings.user
